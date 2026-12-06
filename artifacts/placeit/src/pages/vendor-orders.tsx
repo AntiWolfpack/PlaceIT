@@ -176,7 +176,7 @@ export default function VendorOrders() {
       ) : (
         <>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <label className="relative block w-full sm:max-w-sm"><Search size={17} className="absolute left-4 top-3.5 text-muted-foreground" /><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search order number (PIT-…)" className="h-11 w-full rounded-full border border-border bg-card pl-11 pr-4 text-sm outline-none focus:ring-4 focus:ring-primary/15" /></label>
+            <label className="relative block w-full sm:max-w-sm"><Search size={17} className="absolute left-4 top-3.5 text-muted-foreground" /><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search order number (e.g. PIT-000123)" className="h-11 w-full rounded-full border border-border bg-card pl-11 pr-4 text-sm outline-none focus:ring-4 focus:ring-primary/15" /></label>
             <button onClick={() => void loadOrders()} className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-bold"><RefreshCw size={15} /> Refresh</button>
           </div>
           {orders.length === 0 ? (

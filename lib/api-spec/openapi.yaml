@@ -161,7 +161,7 @@ paths:
         - name: orderNumber
           in: path
           required: true
-          schema: { type: string, pattern: "^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$" }
+          schema: { type: string, pattern: "^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$" }
       requestBody:
         required: true
         content:
@@ -192,7 +192,7 @@ paths:
         - name: orderNumber
           in: path
           required: true
-          schema: { type: string, pattern: "^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$" }
+          schema: { type: string, pattern: "^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$" }
       requestBody:
         required: true
         content:
@@ -351,7 +351,7 @@ components:
         - createdAt
       properties:
         id: { type: string, format: uuid, description: Opaque public receipt token; never the database primary key }
-        orderNumber: { type: ["string", "null"], pattern: "^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$" }
+        orderNumber: { type: ["string", "null"], pattern: "^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$" }
         pickupCode: { type: ["string", "null"], pattern: "^\\d{4}$" }
         vendorName: { type: string }
         pickupAddress: { type: string }

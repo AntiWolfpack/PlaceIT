@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { and, eq, inArray, or } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { Router, type IRouter } from "express";
 import {
   CreateOrderBody,
@@ -111,9 +111,9 @@ function payFastCheckoutUrl(publicReference: string, vendorMerchantId: string | 
   return new URL(`/api/payfast/checkout/${encodeURIComponent(publicReference)}`, config.returnUrl).toString();
 }
 
-async function makeReceipt(orderId: string) {
+async function makeReceipt(publicToken: string) {
   const [order] = await db.select().from(ordersTable).where(
-    or(eq(ordersTable.publicToken, orderId), eq(ordersTable.orderNumber, orderId)),
+    eq(ordersTable.publicToken, publicToken),
   );
   if (!order) return null;
 
@@ -457,6 +457,15 @@ router.post("/payfast/notify", async (req, res): Promise<void> => {
           return { confirmed: false, orderNumber: currentOrder.orderNumber };
         }
         throw new Error("Order was not eligible to be marked as paid.");
+      }, {
+        generate: async () => {
+          const { rows } = await db.execute<{ value: string }>(
+            sql`SELECT nextval('orders_order_number_seq')::text AS value`,
+          );
+          const sequence = rows[0];
+          if (!sequence) throw new Error("Could not allocate an order number.");
+          return generateOrderNumber(sequence.value);
+        },
       });
 
       if (updated.confirmed) {

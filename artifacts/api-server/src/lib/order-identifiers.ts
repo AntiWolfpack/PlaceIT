@@ -8,16 +8,14 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 
-const ORDER_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const ORDER_NUMBER_PREFIX = "PIT";
 const MAX_ORDER_NUMBER_ATTEMPTS = 8;
 export const MAX_PICKUP_CODE_ATTEMPTS = 5;
 
-export function generateOrderNumber(random = randomBytes): string {
-  const bytes = random(5);
-  let suffix = "";
-  for (const byte of bytes) suffix += ORDER_ALPHABET[byte % ORDER_ALPHABET.length];
-  return `${ORDER_NUMBER_PREFIX}-${suffix}`;
+export function generateOrderNumber(sequenceValue: string | bigint): string {
+  const sequence = BigInt(sequenceValue);
+  if (sequence < 1n) throw new RangeError("Order number sequence must be positive.");
+  return `${ORDER_NUMBER_PREFIX}-${sequence.toString().padStart(6, "0")}`;
 }
 
 export function generatePickupCode(random = randomInt): string {
@@ -82,16 +80,16 @@ function isOrderNumberCollision(error: unknown): boolean {
 export async function retryOrderNumberCollision<T>(
   persist: (orderNumber: string) => Promise<T>,
   options: {
-    generate?: () => string;
+    generate: () => string | Promise<string>;
     maxAttempts?: number;
-  } = {},
+  },
 ): Promise<T> {
-  const generate = options.generate ?? generateOrderNumber;
+  const generate = options.generate;
   const maxAttempts = options.maxAttempts ?? MAX_ORDER_NUMBER_ATTEMPTS;
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     try {
-      return await persist(generate());
+      return await persist(await generate());
     } catch (error) {
       if (!isOrderNumberCollision(error) || attempt === maxAttempts - 1) throw error;
     }
