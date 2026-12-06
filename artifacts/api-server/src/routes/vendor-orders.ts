@@ -12,7 +12,7 @@ import { getAuthenticatedVendorId, requireVendor } from "../lib/vendor-auth";
 import { checkPickupCodeAttempt, MAX_PICKUP_CODE_ATTEMPTS } from "../lib/order-identifiers";
 
 const router: IRouter = Router();
-const orderNumberPattern = /^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$/;
+const orderNumberPattern = /^PIT-(?:\d{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$/i;
 const vendorStatuses = ["accepted", "preparing", "ready"] as const;
 type VendorStatus = typeof vendorStatuses[number];
 
@@ -72,12 +72,12 @@ async function vendorOrderDetails(vendorId: string, orderNumber: string) {
 
 router.get("/vendor/orders", requireVendor, async (req, res): Promise<void> => {
   const vendorId = getAuthenticatedVendorId(res);
-  const search = typeof req.query.search === "string" ? req.query.search.trim().slice(0, 20) : "";
+  const search = typeof req.query.search === "string" ? req.query.search.trim().slice(0, 24) : "";
   if (req.query.search !== undefined && typeof req.query.search !== "string") {
     res.status(400).json({ error: "Search must be a single order number." });
     return;
   }
-  if (search && !/^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{0,5}$/i.test(search)) {
+  if (search && !/^PIT-(?:\d{0,20}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{0,5})$/i.test(search)) {
     res.status(400).json({ error: "Search by order number using the PIT- prefix." });
     return;
   }

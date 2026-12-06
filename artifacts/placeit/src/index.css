@@ -67,7 +67,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* LIGHT MODE — sunlit township editorial */
+/* LIGHT MODE — clean, confident marketplace */
 :root {
   --button-outline: rgba(0, 0, 0, 0.1);
   --badge-outline: rgba(0, 0, 0, 0.05);
@@ -79,39 +79,39 @@
   --elevate-1: rgba(0, 0, 0, 0.03);
   --elevate-2: rgba(0, 0, 0, 0.08);
 
-  --background: 35 58% 96%;
-  --foreground: 193 39% 17%;
-  --border: 34 31% 86%;
-  --card: 38 72% 99%;
-  --card-foreground: 193 39% 17%;
-  --card-border: 34 31% 86%;
-  --sidebar: 190 48% 20%;
-  --sidebar-foreground: 38 72% 99%;
-  --sidebar-border: 190 36% 30%;
-  --sidebar-primary: 15 74% 59%;
-  --sidebar-primary-foreground: 35 58% 96%;
-  --sidebar-accent: 190 42% 29%;
-  --sidebar-accent-foreground: 38 72% 99%;
-  --sidebar-ring: 15 74% 59%;
-  --popover: 38 72% 99%;
-  --popover-foreground: 193 39% 17%;
-  --popover-border: 34 31% 86%;
-  --primary: 15 74% 59%;
-  --primary-foreground: 35 58% 96%;
-  --secondary: 190 48% 20%;
-  --secondary-foreground: 38 72% 99%;
-  --muted: 35 32% 91%;
-  --muted-foreground: 193 16% 44%;
-  --accent: 46 82% 64%;
-  --accent-foreground: 193 39% 17%;
+  --background: 0 0% 98%;
+  --foreground: 0 0% 12%;
+  --border: 0 0% 89%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 12%;
+  --card-border: 0 0% 89%;
+  --sidebar: 0 0% 12%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 24%;
+  --sidebar-primary: 145 63% 31%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 0% 20%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-ring: 145 63% 31%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 12%;
+  --popover-border: 0 0% 89%;
+  --primary: 145 63% 31%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 12%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 95%;
+  --muted-foreground: 0 0% 43%;
+  --accent: 142 42% 92%;
+  --accent-foreground: 145 63% 24%;
   --destructive: 3 68% 49%;
   --destructive-foreground: 35 58% 96%;
-  --input: 34 31% 80%;
-  --ring: 15 74% 59%;
-  --chart-1: 15 74% 59%;
-  --chart-2: 190 48% 20%;
-  --chart-3: 46 82% 64%;
-  --chart-4: 156 38% 45%;
+  --input: 0 0% 82%;
+  --ring: 145 63% 31%;
+  --chart-1: 145 63% 31%;
+  --chart-2: 0 0% 12%;
+  --chart-3: 142 42% 52%;
+  --chart-4: 35 68% 52%;
   --chart-5: 3 68% 49%;
 
   --app-font-sans: 'Manrope', sans-serif;
@@ -275,7 +275,7 @@
     position: fixed;
     inset: 0;
     pointer-events: none;
-    opacity: .035;
+    opacity: .015;
     z-index: 30;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
   }

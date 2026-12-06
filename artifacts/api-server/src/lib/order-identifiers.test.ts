@@ -10,15 +10,16 @@ import {
   retryOrderNumberCollision,
 } from "./order-identifiers.ts";
 
-test("generated order numbers use the public format and are unique in a batch", () => {
-  const orderNumbers = Array.from({ length: 1000 }, () => generateOrderNumber());
-  assert.equal(new Set(orderNumbers).size, orderNumbers.length);
-  assert.ok(orderNumbers.every((value) => /^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$/.test(value)));
+test("order numbers are readable, zero-padded sequence values", () => {
+  assert.equal(generateOrderNumber(1n), "PIT-000001");
+  assert.equal(generateOrderNumber("42"), "PIT-000042");
+  assert.equal(generateOrderNumber("1000000"), "PIT-1000000");
+  assert.throws(() => generateOrderNumber("0"), /must be positive/);
 });
 
 test("order number assignment retries a database unique collision", async () => {
-  const attemptedNumbers = ["PIT-23456", "PIT-23456", "PIT-34567"];
-  const used = new Set(["PIT-23456"]);
+  const attemptedNumbers = ["PIT-000001", "PIT-000001", "PIT-000002"];
+  const used = new Set(["PIT-000001"]);
   let generated = 0;
   const assigned = await retryOrderNumberCollision(async (number) => {
     if (used.has(number)) {
@@ -31,7 +32,7 @@ test("order number assignment retries a database unique collision", async () => 
     return number;
   }, { generate: () => attemptedNumbers[generated++] ?? "PIT-45678" });
 
-  assert.equal(assigned, "PIT-34567");
+  assert.equal(assigned, "PIT-000002");
   assert.equal(generated, 3);
 });
 
@@ -44,7 +45,7 @@ test("order number collision retry stops at its configured attempt limit", async
   await assert.rejects(
     retryOrderNumberCollision(async () => {
       throw error;
-    }, { generate: () => `PIT-${generated++}`, maxAttempts: 3 }),
+    }, { generate: () => `PIT-${String(generated++).padStart(6, "0")}`, maxAttempts: 3 }),
     (actual: unknown) => actual === error,
   );
   assert.equal(generated, 3);

@@ -60,7 +60,7 @@ Payment links are only available when all PayFast server settings are configured
 
 ## Vendor orders and customer receipts
 
-After PayFast's validated `COMPLETE` notification, the API assigns a unique public order number, creates a four-digit collection code, emails the receipt through Resend, and sends the kitchen a WhatsApp template alert. Vendors sign in at `http://localhost:5173/vendor/orders`; the dashboard refreshes every 15 seconds and supports order-number search, accepting/preparing/ready updates, and pickup-code verification. A code is locked after five incorrect attempts. Customers see their order number and pickup code on the receipt and get status emails. The WhatsApp alert contains the order number, the customer's first name, item summary, and total; it does not include the pickup code.
+After PayFast's validated `COMPLETE` notification, the API assigns a readable increasing order number (for example, `PIT-000001`), creates a four-digit collection code, emails the receipt through Resend, and sends the kitchen a WhatsApp template alert. The order number is for reference; customers retrieve their private receipt using its separate, unguessable receipt link. Vendors sign in at `http://localhost:5173/vendor/orders`; the dashboard refreshes every 15 seconds and supports order-number search, accepting/preparing/ready updates, and pickup-code verification. A code is locked after five incorrect attempts. Customers see their order number and pickup code on the receipt and get status emails. The WhatsApp alert contains the order number, the customer's first name, item summary, and total; it does not include the pickup code.
 
 To enable the vendor dashboard:
 

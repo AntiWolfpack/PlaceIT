@@ -119,7 +119,7 @@ export const CreateOrderBody = zod.object({
 })).min(1).max(createOrderBodyItemsMax)
 })
 
-export const createOrderResponseOrderNumberRegExp = new RegExp('^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$');
+export const createOrderResponseOrderNumberRegExp = new RegExp('^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$');
 export const createOrderResponsePickupCodeRegExp = new RegExp('^\\d{4}$');
 
 
@@ -156,7 +156,7 @@ export const GetOrderParams = zod.object({
   "orderReference": zod.coerce.string()
 })
 
-export const getOrderResponseOrderNumberRegExp = new RegExp('^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$');
+export const getOrderResponseOrderNumberRegExp = new RegExp('^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$');
 export const getOrderResponsePickupCodeRegExp = new RegExp('^\\d{4}$');
 
 
@@ -197,7 +197,7 @@ export const ListVendorOrdersQueryParams = zod.object({
   "search": zod.coerce.string().max(listVendorOrdersQuerySearchMax).optional().describe('Search by public order number')
 })
 
-export const listVendorOrdersResponseOneOrderNumberRegExp = new RegExp('^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$');
+export const listVendorOrdersResponseOneOrderNumberRegExp = new RegExp('^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$');
 export const listVendorOrdersResponseOnePickupCodeRegExp = new RegExp('^\\d{4}$');
 
 
@@ -234,7 +234,7 @@ export const ListVendorOrdersResponse = zod.array(ListVendorOrdersResponseItem)
 /**
  * @summary Update a vendor order status
  */
-export const updateVendorOrderStatusPathOrderNumberRegExp = new RegExp('^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$');
+export const updateVendorOrderStatusPathOrderNumberRegExp = new RegExp('^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$');
 
 
 export const UpdateVendorOrderStatusParams = zod.object({
@@ -245,7 +245,7 @@ export const UpdateVendorOrderStatusBody = zod.object({
   "status": zod.enum(['accepted', 'preparing', 'ready'])
 })
 
-export const updateVendorOrderStatusResponseOneOrderNumberRegExp = new RegExp('^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$');
+export const updateVendorOrderStatusResponseOneOrderNumberRegExp = new RegExp('^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$');
 export const updateVendorOrderStatusResponseOnePickupCodeRegExp = new RegExp('^\\d{4}$');
 
 
@@ -281,7 +281,7 @@ export const UpdateVendorOrderStatusResponse = zod.object({
 /**
  * @summary Verify pickup code and complete a vendor order
  */
-export const completeVendorOrderPathOrderNumberRegExp = new RegExp('^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$');
+export const completeVendorOrderPathOrderNumberRegExp = new RegExp('^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$');
 
 
 export const CompleteVendorOrderParams = zod.object({

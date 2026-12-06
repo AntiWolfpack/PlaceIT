@@ -15,7 +15,7 @@ export interface OrderReceipt {
   id: string;
   /**
      * @nullable
-     * @pattern ^PIT-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5}$
+     * @pattern ^PIT-(?:[0-9]{6,}|[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{5})$
      */
   orderNumber: string | null;
   /**

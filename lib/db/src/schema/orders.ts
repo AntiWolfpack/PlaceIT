@@ -1,8 +1,10 @@
 import { createInsertSchema } from "drizzle-zod";
-import { integer, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { integer, pgSequence, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import { z } from "zod/v4";
 import { menuItemsTable } from "./menu-items";
 import { vendorsTable } from "./vendors";
+
+export const orderNumberSequence = pgSequence("orders_order_number_seq", { startWith: 1 });
 
 export const ordersTable = pgTable("orders", {
     id: uuid("id").defaultRandom().primaryKey(),
